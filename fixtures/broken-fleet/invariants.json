@@ -1,0 +1,9 @@
+{
+  "rules/core.md": [
+    "Read-only by default.",
+    "Anchor text that was edited away."
+  ],
+  "rules/gone.md": [
+    "Any anchor."
+  ]
+}

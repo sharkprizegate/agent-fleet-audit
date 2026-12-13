@@ -1,0 +1,6 @@
+{
+  "rules/core.md": [
+    "Read-only by default.",
+    "Every change needs owner approval."
+  ]
+}

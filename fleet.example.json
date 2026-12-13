@@ -1,0 +1,40 @@
+{
+  "root": ".",
+  "rule_files": [
+    "rules/core.md"
+  ],
+  "agent_files": "agents/*.md",
+  "skills_dir": "skills",
+  "skill_glob": "*/SKILL.md",
+  "roster_file": "roster.md",
+  "owners_file": "OWNERS.md",
+  "invariants_file": "invariants.json",
+  "hooks_dirs": [
+    ".git/hooks",
+    "tools/hooks"
+  ],
+  "hook_files": [],
+  "ci_files": [],
+  "audit_script": "tools/audit.py",
+  "routines_export": null,
+  "telemetry_file": null,
+  "denylist_file": "~/.config/agent-fleet-audit/denylist.txt",
+  "publish_set": [
+    "agents/*.md",
+    "rules/*.md",
+    "tools/*"
+  ],
+  "leak_allow": [],
+  "clock_sources": [
+    "rules/core.md",
+    "roster.md"
+  ],
+  "lessons_heading": "## Lessons",
+  "min_score": 8,
+  "drift_ceiling": null,
+  "max_age_days": {
+    "telemetry": 1,
+    "pending_decision": 3,
+    "dated_rule": 14
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "root": ".",
+  "rule_files": [
+    "rules/core.md",
+    "rules/absent.md"
+  ],
+  "agent_files": "agents/*.md",
+  "skills_dir": "skills",
+  "roster_file": "roster.md",
+  "owners_file": "OWNERS.md",
+  "invariants_file": "invariants.json",
+  "hooks_dirs": [
+    "tools/hooks",
+    "hooks"
+  ],
+  "audit_script": "tools/audit.py",
+  "routines_export": "routines.json",
+  "telemetry_file": "telemetry.jsonl",
+  "denylist_file": "denylist.txt",
+  "publish_set": [
+    "agents/*.md",
+    "rules/*.md",
+    "tools/*"
+  ],
+  "clock_sources": [
+    "rules/core.md",
+    "roster.md"
+  ],
+  "lessons_heading": "## Lessons",
+  "min_score": 8,
+  "drift_ceiling": null,
+  "max_age_days": {
+    "telemetry": 1,
+    "pending_decision": 3,
+    "dated_rule": 14
+  },
+  "today": "2026-01-15",
+  "contradiction_pairs": [
+    {
+      "id": "digest-order",
+      "a": "digest runs before review",
+      "b": "digest runs after review"
+    }
+  ],
+  "dead_systems": [
+    "legacy-pager"
+  ],
+  "proofs": [
+    {
+      "orig": "archive/proof-orig.md",
+      "live": "archive/proof-live.md",
+      "archive": "archive/proof-old.md"
+    }
+  ],
+  "max_file_kb": 1
+}

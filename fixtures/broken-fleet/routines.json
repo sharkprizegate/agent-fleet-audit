@@ -1,0 +1,34 @@
+[
+  {
+    "name": "daily-digest",
+    "state": "active",
+    "schedule": "30 7 * * *",
+    "until": null,
+    "last_fired": "2025-12-01T07:30:00",
+    "kind": "recurring"
+  },
+  {
+    "name": "queue-watch",
+    "state": "active",
+    "schedule": "*/30 * * * *",
+    "until": null,
+    "last_fired": "2025-12-01T08:00:00",
+    "kind": "watch"
+  },
+  {
+    "name": "one-time-cleanup",
+    "state": "paused",
+    "schedule": "0 3 1 12 *",
+    "until": null,
+    "last_fired": "2025-12-01T03:00:00",
+    "kind": "once"
+  },
+  {
+    "name": "daily-digest",
+    "state": "active",
+    "schedule": "30 7 * * *",
+    "until": null,
+    "last_fired": null,
+    "kind": "recurring"
+  }
+]
