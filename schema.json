@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-fleet-audit report",
+  "type": "object",
+  "required": [
+    "version",
+    "overall",
+    "pass",
+    "min_score",
+    "dimensions",
+    "hard"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "overall": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pass": {
+      "type": "boolean"
+    },
+    "min_score": {
+      "type": "number"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "score",
+          "status",
+          "findings"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "warn",
+              "fail",
+              "n/a"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "check",
+                "severity",
+                "file",
+                "line",
+                "message",
+                "fix"
+              ],
+              "properties": {
+                "check": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "hard",
+                    "soft"
+                  ]
+                },
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "fix": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hard": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "config": {
+      "type": "object",
+      "required": [
+        "root"
+      ],
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "rule_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agent_files": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "skills_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skill_glob": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "skill_name_required": {
+          "type": "boolean"
+        },
+        "roster_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owners_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "invariants_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hooks_dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hook_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ci_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audit_script": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "routines_export": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "telemetry_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denylist_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publish_set": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "leak_allow": {
+          "type": "array",
+          "items": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "properties": {
+              "check": {
+                "type": "string"
+              },
+              "check_id": {
+                "type": "string"
+              },
+              "glob": {
+                "type": "string"
+              }
+            },
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "clock_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lessons_heading": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "min_score": {
+          "type": "number"
+        },
+        "drift_ceiling": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_age_days": {
+          "type": "object",
+          "properties": {
+            "telemetry": {
+              "type": "integer"
+            },
+            "pending_decision": {
+              "type": "integer"
+            },
+            "dated_rule": {
+              "type": "integer"
+            }
+          }
+        },
+        "max_file_kb": {
+          "type": "integer"
+        },
+        "today": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contradiction_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "a",
+              "b"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dead_systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shared_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path_fallback_dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checker_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proofs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "orig",
+              "live",
+              "archive"
+            ],
+            "properties": {
+              "orig": {
+                "type": "string"
+              },
+              "live": {
+                "type": "string"
+              },
+              "archive": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "archive_pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owned_set": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "roster_columns": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "agent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "writes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "extra_owner_rules": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "agent_aliases": {
+          "type": "object"
+        },
+        "roster_only_agents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clock_check_agents": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "description": "Report schema (top level) and fleet config schema ($defs.config)."
+}
